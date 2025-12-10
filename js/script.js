@@ -1,6 +1,21 @@
 // ============================================
-// Loading Screen - Fixed
+// Scroll Position Reset & Loading Screen
 // ============================================
+
+// Force scroll to top on refresh/back-forward cache
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+
+window.addEventListener('beforeunload', () => {
+    window.scrollTo(0, 0);
+});
+
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+});
 
 function hideLoadingScreen() {
     const loadingScreen = document.getElementById('loading-screen');
@@ -59,19 +74,40 @@ document.addEventListener('mousemove', function() {
 // ============================================
 
 const navbar = document.getElementById('navbar');
+const scrollTopBtn = document.getElementById('scroll-top-btn');
 let lastScroll = 0;
 
-window.addEventListener('scroll', function() {
+function updateScrollUI() {
     const currentScroll = window.pageYOffset;
-    
+
     if (currentScroll > 50) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
-    
+
+    if (scrollTopBtn) {
+        if (currentScroll > 120) {
+            scrollTopBtn.classList.add('show');
+        } else {
+            scrollTopBtn.classList.remove('show');
+        }
+    }
+
     lastScroll = currentScroll;
-});
+}
+
+window.addEventListener('scroll', updateScrollUI);
+window.addEventListener('load', updateScrollUI);
+window.addEventListener('pageshow', updateScrollUI);
+
+document.addEventListener('DOMContentLoaded', updateScrollUI);
+
+if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    });
+}
 
 // Smooth scroll for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
