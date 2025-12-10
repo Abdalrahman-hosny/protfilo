@@ -4,6 +4,8 @@
 
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
+const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+const themeIconMobile = document.getElementById('theme-icon-mobile');
 const html = document.documentElement;
 const body = document.body;
 
@@ -17,11 +19,19 @@ function applyTheme(theme) {
         body.setAttribute('data-theme', 'light');
         themeIcon.classList.remove('fa-moon');
         themeIcon.classList.add('fa-sun');
+        if (themeIconMobile) {
+            themeIconMobile.classList.remove('fa-moon');
+            themeIconMobile.classList.add('fa-sun');
+        }
     } else {
         html.removeAttribute('data-theme');
         body.removeAttribute('data-theme');
         themeIcon.classList.remove('fa-sun');
         themeIcon.classList.add('fa-moon');
+        if (themeIconMobile) {
+            themeIconMobile.classList.remove('fa-sun');
+            themeIconMobile.classList.add('fa-moon');
+        }
     }
     localStorage.setItem('theme', theme);
     currentTheme = theme;
@@ -31,18 +41,20 @@ function applyTheme(theme) {
 applyTheme(currentTheme);
 
 // Toggle theme on button click
-if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
+function wireToggle(btn) {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         applyTheme(newTheme);
-        
-        // Add animation
-        themeToggle.style.transform = 'scale(0.9)';
+        btn.style.transform = 'scale(0.92)';
         setTimeout(() => {
-            themeToggle.style.transform = 'scale(1)';
+            btn.style.transform = 'scale(1)';
         }, 150);
     });
 }
+
+wireToggle(themeToggle);
+wireToggle(themeToggleMobile);
 
 // Smooth transition for theme changes
 const themeTransitionStyle = document.createElement('style');

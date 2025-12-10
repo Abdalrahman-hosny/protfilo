@@ -77,36 +77,58 @@
    ============================================ */
 
 .theme-toggle-btn {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1001;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     background: var(--bg-card);
     backdrop-filter: blur(20px);
-    border: 2px solid var(--border-color);
+    border: 1.5px solid var(--border-color);
     color: var(--primary-color);
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-sm);
 }
 
 .theme-toggle-btn:hover {
-    transform: scale(1.1) rotate(15deg);
+    transform: translateY(-1px) scale(1.05);
     border-color: var(--primary-color);
     box-shadow: var(--shadow-glow);
-    background: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: var(--text-primary);
 }
 
-[data-theme="light"] .theme-toggle-btn {
-    top: 80px;
+/* Navbar placement */
+.nav-theme-btn {
+    padding: 0;
+}
+
+.navbar .theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Light theme icon clarity */
+[data-theme="light"] .navbar .theme-toggle-btn i,
+[data-theme="light"] .navbar .lang-btn-nav i,
+[data-theme="light"] .navbar .nav-link i {
+    color: var(--primary-color) !important;
+}
+
+[data-theme="light"] .contact-icon-3d,
+[data-theme="light"] .cert-icon-3d {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff !important;
+}
+
+[data-theme="light"] .feature-item i,
+[data-theme="light"] .project-features i,
+[data-theme="light"] .timeline-icon-3d i,
+[data-theme="light"] .approach-card-3d i {
+    color: var(--primary-color) !important;
 }
 
 [data-theme="light"] #theme-icon::before {
@@ -185,6 +207,24 @@ body[data-theme="light"] {
 
 .text-muted {
     color: var(--text-muted) !important;
+}
+
+/* Light theme readability adjustments */
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-light {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .section-title-3d,
+[data-theme="light"] .project-content h3,
+[data-theme="light"] .experience-section h3,
+[data-theme="light"] .experience-section h4 {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] .project-content .text-muted,
+[data-theme="light"] .timeline-item-3d .text-muted {
+    color: var(--text-tertiary) !important;
 }
 
 /* ============================================

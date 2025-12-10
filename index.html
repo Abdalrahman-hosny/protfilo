@@ -40,11 +40,6 @@
         </div>
     </div>
 
-    <!-- Theme Toggle -->
-    <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
-        <i class="fas fa-moon" id="theme-icon"></i>
-    </button>
-
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="navbar">
         <div class="container">
@@ -77,7 +72,19 @@
                     <li class="nav-item">
                         <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
                     </li>
-                    <li class="nav-item ms-3">
+                    <li class="nav-item ms-2 d-none d-lg-flex align-items-center gap-2">
+                        <button id="theme-toggle" class="theme-toggle-btn nav-theme-btn" title="Toggle Theme">
+                            <i class="fas fa-moon" id="theme-icon"></i>
+                        </button>
+                        <button id="lang-toggle" class="lang-btn-nav" title="Toggle Language">
+                            <i class="fas fa-language me-1"></i>
+                            <span id="current-lang">EN</span>
+                        </button>
+                    </li>
+                    <li class="nav-item d-lg-none py-2 d-flex align-items-center gap-2">
+                        <button id="theme-toggle-mobile" class="theme-toggle-btn nav-theme-btn" title="Toggle Theme">
+                            <i class="fas fa-moon" id="theme-icon-mobile"></i>
+                        </button>
                         <button id="lang-toggle" class="lang-btn-nav" title="Toggle Language">
                             <i class="fas fa-language me-1"></i>
                             <span id="current-lang">EN</span>
